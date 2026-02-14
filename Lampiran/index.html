@@ -1,0 +1,759 @@
+
+```html
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine Cover • Cute Kawaii</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#4a1630;
+      --glass: rgba(255,255,255,.66);
+      --shadow: 0 18px 55px rgba(0,0,0,.16);
+
+      --pinkPastel1:#ffd6ea;
+      --pinkPastel2:#ffc2e0;
+      --pinkPastel3:#fff0f7;
+
+      --pink:#ff5aa5;
+      --yellow:#ffd24a;
+      --red:#ff3b55;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:"Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      overflow:hidden;
+
+      background:
+        radial-gradient(1100px 650px at 35% 18%, rgba(255,255,255,.78), transparent 62%),
+        radial-gradient(980px 560px at 78% 34%, rgba(255,255,255,.62), transparent 62%),
+        radial-gradient(900px 520px at 25% 80%, rgba(255,210,74,.12), transparent 60%),
+        linear-gradient(180deg, var(--pinkPastel3) 0%, var(--pinkPastel1) 55%, var(--pinkPastel2) 100%);
+    }
+
+    /* watercolor paper texture */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.20;
+      background:
+        radial-gradient(24px 24px at 10% 20%, rgba(255,255,255,.20), transparent 70%),
+        radial-gradient(34px 34px at 82% 18%, rgba(255,255,255,.18), transparent 70%),
+        radial-gradient(26px 26px at 70% 78%, rgba(255,255,255,.16), transparent 70%),
+        radial-gradient(30px 30px at 22% 74%, rgba(255,255,255,.14), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0, rgba(255,255,255,.06) 1px, transparent 1px, transparent 7px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.015) 0, rgba(0,0,0,.015) 1px, transparent 1px, transparent 9px);
+      mix-blend-mode: overlay;
+      filter: blur(.35px);
+    }
+
+    /* kawaii confetti dots */
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.12;
+      background:
+        radial-gradient(3px 3px at 12% 22%, rgba(255,90,165,.9), transparent 60%),
+        radial-gradient(3px 3px at 18% 64%, rgba(255,210,74,.9), transparent 60%),
+        radial-gradient(2px 2px at 30% 78%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(3px 3px at 44% 18%, rgba(255,210,74,.9), transparent 60%),
+        radial-gradient(2px 2px at 56% 26%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(3px 3px at 70% 72%, rgba(255,90,165,.9), transparent 60%),
+        radial-gradient(2px 2px at 82% 44%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(3px 3px at 90% 60%, rgba(255,210,74,.9), transparent 60%);
+      animation: confettiFloat 6s ease-in-out infinite alternate;
+    }
+    @keyframes confettiFloat{
+      from{ transform: translateY(0); }
+      to{ transform: translateY(-10px); }
+    }
+
+    /* sparkle */
+    .sparkle{
+      position:fixed; inset:0; pointer-events:none; z-index:1;
+      opacity:.16;
+      background:
+        radial-gradient(2px 2px at 12% 20%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 30% 72%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 65% 35%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 85% 55%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 45% 15%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 55% 82%, #fff, transparent 60%);
+      filter: blur(.2px);
+      animation: twinkle 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle{
+      from{ opacity:.10; transform:translateY(0); }
+      to{ opacity:.20; transform:translateY(-6px); }
+    }
+
+    /* side vines (cute) */
+    .side-deco{
+      position:fixed; top:-2vh; bottom:-2vh;
+      width: min(150px, 19vw);
+      z-index: 3;
+      pointer-events:none;
+      opacity:.85;
+      filter: drop-shadow(0 16px 20px rgba(0,0,0,.10));
+    }
+    .side-deco.left{ left:-10px; }
+    .side-deco.right{ right:-10px; transform: scaleX(-1); }
+
+    /* Heart balloon garland top */
+    .balloon-top{
+      position:fixed;
+      top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: min(980px, 96vw);
+      z-index: 6;
+      pointer-events:none;
+      filter: drop-shadow(0 16px 25px rgba(0,0,0,.12));
+      animation: floatTop 5.2s ease-in-out infinite alternate;
+    }
+    @keyframes floatTop{
+      from{ transform: translateX(-50%) translateY(0); }
+      to{ transform: translateX(-50%) translateY(6px); }
+    }
+    .balloon-top svg{ width:100%; height:auto; display:block; }
+
+    /* Center card */
+    .center{
+      position:fixed; inset:0;
+      display:grid; place-items:center;
+      padding: 18vh 18px 22vh;
+      z-index:5;
+    }
+    .card-wrap{
+      position:relative;
+      width:min(760px, 92vw);
+      max-width: 760px;
+    }
+
+    .card{
+      border-radius: 28px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.70);
+      backdrop-filter: blur(14px);
+      padding: 26px 22px 22px;
+      position:relative;
+      overflow:hidden;
+      isolation: isolate;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(740px 300px at 50% 0%, rgba(255,255,255,.70), transparent 62%),
+        radial-gradient(420px 240px at 15% 85%, rgba(255,210,74,.18), transparent 60%),
+        radial-gradient(420px 240px at 85% 85%, rgba(255,90,165,.16), transparent 60%);
+      opacity:.85;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .card:after{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(12px 12px at 22% 22%, rgba(255,255,255,.22), transparent 70%),
+        radial-gradient(16px 16px at 72% 30%, rgba(255,255,255,.18), transparent 70%),
+        radial-gradient(14px 14px at 40% 78%, rgba(255,255,255,.16), transparent 70%);
+      opacity:.9;
+      mix-blend-mode: soft-light;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-family:"Pacifico", cursive;
+      font-weight:400;
+      font-size:clamp(30px, 4.2vw, 56px);
+      text-align:center;
+      color:#7a1042;
+      text-shadow:0 4px 0 rgba(255,255,255,.65);
+      position:relative;
+      z-index:1;
+    }
+
+    /* double heartbeat (dum-dum… pause) */
+    .hb{
+      display:inline-block;
+      transform-origin: 50% 65%;
+      animation: heartbeat2 1.35s ease-in-out infinite;
+      filter:
+        drop-shadow(0 10px 16px rgba(255,90,165,.22))
+        drop-shadow(0 0 18px rgba(255,90,165,.18));
+    }
+    @keyframes heartbeat2{
+      0%   { transform: scale(1); }
+      10%  { transform: scale(1.18); }
+      18%  { transform: scale(1.02); }
+      28%  { transform: scale(1.24); }
+      38%  { transform: scale(1.00); }
+      100% { transform: scale(1.00); }
+    }
+
+    .subtitle{
+      margin:0 0 18px;
+      text-align:center;
+      font-weight:900;
+      color: rgba(74,22,48,.78);
+      position:relative; z-index:1;
+    }
+
+    .btn-row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      position:relative;
+      z-index:1;
+      margin-top: 10px;
+    }
+    .clickbox{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height: 86px;
+      border-radius: 18px;
+      text-decoration:none;
+      font-weight: 1000;
+      letter-spacing:.3px;
+      color:var(--ink);
+      background: linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,255,255,.52));
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+    }
+    .clickbox:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(220px 90px at 25% 30%, rgba(255,210,74,.30), transparent 70%),
+        radial-gradient(260px 110px at 78% 78%, rgba(255,90,165,.26), transparent 70%);
+      opacity:.75;
+    }
+    .clickbox span{ position:relative; z-index:1; font-size:18px; }
+    .clickbox:hover{
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 30px rgba(0,0,0,.12);
+      filter: saturate(1.06);
+    }
+    .clickbox:active{ transform: translateY(1px) scale(.99); }
+
+    /* bottom-right mini game button */
+    .mini-fab{
+      position:fixed;
+      right:16px; bottom:16px;
+      z-index: 10;
+      display:flex; gap:10px;
+      align-items:center;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow: 0 16px 34px rgba(0,0,0,.12);
+      text-decoration:none;
+      color: var(--ink);
+      font-weight: 1000;
+      letter-spacing:.2px;
+      backdrop-filter: blur(14px);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .mini-fab:hover{ transform: translateY(-2px); filter:saturate(1.06); }
+    .mini-fab:active{ transform: translateY(1px); }
+
+    /* FLOATING chips: mostly 🫶, tiny text reduced */
+    #floatSarang{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:7;
+      overflow:hidden;
+    }
+    .float-chip{
+      position:absolute;
+      opacity:0;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,.10));
+      animation: riseChip var(--dur, 7s) linear forwards;
+      will-change: transform, opacity;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .float-chip .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(255,255,255,.78);
+      backdrop-filter: blur(12px);
+      font-weight: 1000;
+      letter-spacing: .4px;
+      font-size: clamp(13px, 2.4vw, 18px);
+    }
+    .float-chip .mini{
+      opacity:.82;
+      font-weight: 900;
+    }
+    @keyframes riseChip{
+      0%{
+        transform: translate3d(var(--x,0px), calc(100vh + 60px), 0) rotate(0deg) scale(var(--s,1));
+        opacity:0;
+      }
+      14%{ opacity: 1; }
+      100%{
+        transform: translate3d(var(--x,0px), -110px, 0) rotate(6deg) scale(var(--s,1));
+        opacity:.90;
+      }
+    }
+
+    /* Butterflies orbit around the card: depth layers */
+    .card-orbit{
+      position:absolute;
+      left:50%; top:50%;
+      width: calc(100% + 240px);
+      height: calc(100% + 240px);
+      transform: translate(-50%,-50%);
+      pointer-events:none;
+      z-index:6;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.12));
+    }
+    .orbit-ring{
+      position:absolute; inset:0;
+      animation: ringRotate var(--ringDur, 16s) linear infinite;
+    }
+    .orbit-ring.back{
+      opacity:.65;
+      filter: blur(.2px);
+      animation-duration: calc(var(--ringDur, 16s) * 1.15);
+    }
+    .orbit-ring.front{
+      opacity:1;
+    }
+    @keyframes ringRotate{
+      from{ transform: rotate(0deg); }
+      to  { transform: rotate(360deg); }
+    }
+
+    .butterfly{
+      position:absolute;
+      left:50%; top:50%;
+      width: var(--bs, 42px);
+      height: var(--bs, 42px);
+      transform:
+        rotate(var(--a))
+        translateX(var(--r))
+        rotate(calc(-1 * var(--a)))
+        rotate(var(--tw));
+    }
+    .butterfly .wing{
+      width:100%; height:100%;
+      animation: flap var(--flap, 1.0s) ease-in-out infinite alternate;
+      transform-origin: 50% 50%;
+    }
+    @keyframes flap{
+      from{ transform: scale(0.98) rotate(-1deg); filter:saturate(1); }
+      to  { transform: scale(1.04) rotate(1deg); filter:saturate(1.10); }
+    }
+
+    /* ===== GARDEN (RAPI, TIDAK MOTONG) ===== */
+    .garden{
+      position:fixed;
+      left:0; right:0;
+      bottom: -12vh;          /* ✅ turun setengah batang feel */
+      height: 46vh;           /* ✅ tinggi lebih besar tapi diturunin */
+      z-index:4;
+      pointer-events:none;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.14));
+    }
+
+    /* transisi lembut biar gak kayak garis potong */
+    .garden::before{
+      content:"";
+      position:absolute; left:0; right:0; top:-14vh;
+      height: 18vh;
+      background: linear-gradient(180deg,
+        rgba(255,240,247,0),
+        rgba(255,240,247,.55),
+        rgba(255,240,247,0)
+      );
+      opacity:.95;
+      pointer-events:none;
+    }
+
+    .ground{
+      position:absolute; left:0; right:0; bottom:0;
+      height: 64%;
+      background:
+        radial-gradient(1200px 260px at 50% 20%, rgba(255,255,255,.22), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.06));
+      border-top-left-radius: 44px;
+      border-top-right-radius: 44px;
+      opacity:.98;
+    }
+
+    .rosefield{
+      position:absolute;
+      left:-6vw; right:-6vw; bottom:0;
+      height: 100%;
+      overflow:hidden;
+    }
+
+    @keyframes sway{
+      0%   { transform: translate3d(0,0,0) rotate(var(--r)) rotate(-2deg); }
+      50%  { transform: translate3d(0,-6px,0) rotate(var(--r)) rotate(2deg); }
+      100% { transform: translate3d(0,0,0) rotate(var(--r)) rotate(-2deg); }
+    }
+
+    .rose{
+      position:absolute;
+      width: var(--w, 90px);
+      height: var(--w, 90px);
+      background: url("mawarm.png") center/cover no-repeat;
+      border-radius: 999px;
+      opacity: .98;
+
+      /* ✅ gerak halus */
+      animation: sway var(--sw, 4.8s) ease-in-out infinite;
+      animation-delay: var(--sd, 0s);
+      will-change: transform;
+    }
+
+    /* tiny sparkles near garden */
+    .garden-sparkle{
+      position:fixed; left:0; right:0; bottom:0;
+      height: 46vh;
+      pointer-events:none;
+      z-index:4;
+      opacity:.12;
+      background:
+        radial-gradient(2px 2px at 10% 90%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 22% 84%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 35% 92%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 48% 86%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 62% 90%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 76% 86%, #fff, transparent 60%),
+        radial-gradient(2px 2px at 90% 92%, #fff, transparent 60%);
+      animation: twinkle2 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle2{
+      from{ opacity:.08; transform: translateY(0); }
+      to{ opacity:.16; transform: translateY(-6px); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkle"></div>
+  <div class="garden-sparkle" aria-hidden="true"></div>
+
+  <!-- side vine ornaments -->
+  <div class="side-deco left" aria-hidden="true"></div>
+  <div class="side-deco right" aria-hidden="true"></div>
+
+  <!-- heart balloon garland top -->
+  <div class="balloon-top" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" role="img" aria-label="Heart balloons">
+      <defs>
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="rgba(255,255,255,.65)"/>
+          <stop offset="1" stop-color="rgba(255,255,255,0)"/>
+        </linearGradient>
+
+        <g id="heartBalloon">
+          <path d="M0,-14
+                   C0,-30 18,-38 30,-28
+                   C42,-38 60,-30 60,-14
+                   C60,8 30,26 30,26
+                   C30,26 0,8 0,-14Z"
+                fill="currentColor" opacity=".98"/>
+          <path d="M10,-20 C18,-30 30,-26 30,-18"
+                stroke="url(#shine)" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+          <path d="M26,26 L34,26 L30,34 Z" fill="rgba(74,22,48,.20)"/>
+          <path d="M30,34 C28,68 38,92 28,120"
+                stroke="rgba(74,22,48,.34)" stroke-width="2.2" fill="none"/>
+        </g>
+      </defs>
+
+      <path d="M60,92 C220,30 420,48 600,72 C760,94 970,40 1140,88"
+            stroke="rgba(74,22,48,.16)" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+      <g>
+        <g transform="translate(90  70) rotate(-8)"><use href="#heartBalloon" style="color:var(--yellow)"/></g>
+        <g transform="translate(190 82) rotate(6)"><use href="#heartBalloon" style="color:var(--pink)"/></g>
+        <g transform="translate(290 62) rotate(-2)"><use href="#heartBalloon" style="color:var(--red)"/></g>
+        <g transform="translate(395 78) rotate(10)"><use href="#heartBalloon" style="color:var(--yellow)"/></g>
+        <g transform="translate(505 58) rotate(-6)"><use href="#heartBalloon" style="color:var(--pink)"/></g>
+        <g transform="translate(615 80) rotate(4)"><use href="#heartBalloon" style="color:var(--red)"/></g>
+        <g transform="translate(725 60) rotate(-1)"><use href="#heartBalloon" style="color:var(--yellow)"/></g>
+        <g transform="translate(835 82) rotate(8)"><use href="#heartBalloon" style="color:var(--pink)"/></g>
+        <g transform="translate(945 64) rotate(-7)"><use href="#heartBalloon" style="color:var(--red)"/></g>
+        <g transform="translate(1055 78) rotate(6)"><use href="#heartBalloon" style="color:var(--yellow)"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- floating chips -->
+  <div id="floatSarang" aria-hidden="true"></div>
+
+  <!-- Center -->
+  <div class="center">
+    <div class="card-wrap" id="cardWrap">
+      <!-- orbit butterflies around the card (depth layers) -->
+      <div class="card-orbit" aria-hidden="true">
+        <div class="orbit-ring back" id="orbitBack"></div>
+        <div class="orbit-ring front" id="orbitFront"></div>
+      </div>
+
+      <div class="card" role="region" aria-label="Valentine cover">
+        <h1>
+          Happy Valentine’s,
+          <span class="hb">💖</span>
+        </h1>
+        <p class="subtitle">ITS HEREEE</p>
+
+        <div class="btn-row">
+          <a class="clickbox" href="page1.html"><span>HMM BUAT ORANG SIBUK CLICK HERE YAA</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini game button kanan bawah -->
+  <a class="mini-fab" href="minigame.html" aria-label=" lil game">
+    🧩 Mini Game love love love
+  </a>
+
+  <!-- Garden bottom -->
+  <div class="garden" aria-hidden="true">
+    <div class="ground"></div>
+    <div class="rosefield" id="rosefield"></div>
+  </div>
+
+  <script>
+    // ===== Side vine SVG (cute) =====
+    function vineSVG(){
+      return `
+        <svg viewBox="0 0 140 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="rgba(255,210,74,.30)"/>
+              <stop offset="1" stop-color="rgba(255,90,165,.28)"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M80,0 C40,110 120,180 70,270 C20,360 110,430 70,520 C30,600 120,690 68,780 C30,850 90,890 86,900"
+                stroke="rgba(74,22,48,.20)" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+          ${Array.from({length:19}).map((_,i)=>{
+            const y = 34 + i*46;
+            const x = (i%2===0) ? 56 : 86;
+            const s = (i%3===0) ? 1.10 : 0.98;
+            const rot = (i%2===0) ? -14 : 14;
+            return `
+              <g transform="translate(${x} ${y}) scale(${s}) rotate(${rot})">
+                <path d="M0,0 C-18,-8 -22,18 -8,24 C8,32 22,16 14,2 C10,-6 5,-1 0,0Z"
+                      fill="url(#g)" opacity=".92"/>
+                <path d="M-6,8 C-2,2 6,0 12,4"
+                      stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+              </g>
+            `;
+          }).join("")}
+
+          ${Array.from({length:10}).map((_,i)=>{
+            const y = 70 + i*78;
+            const x = (i%2===0) ? 36 : 104;
+            return `<text x="${x}" y="${y}" font-size="18" opacity=".18">♡</text>`;
+          }).join("")}
+        </svg>
+      `;
+    }
+    document.querySelector(".side-deco.left").innerHTML = vineSVG();
+    document.querySelector(".side-deco.right").innerHTML = vineSVG();
+
+    // ===== Dense rose garden (SUPER RAMAI) + sway =====
+    const rosefield = document.getElementById("rosefield");
+
+    function buildRoses(){
+      rosefield.innerHTML = "";
+      const w = window.innerWidth;
+
+      // pakai tinggi kebun yang baru (46vh)
+      const h = Math.max(300, window.innerHeight * 0.46);
+
+      const layers = 7; // depth
+      for(let layer=0; layer<layers; layer++){
+        const count = Math.round((w / 38) * (1.45 + layer*0.16));
+        for(let i=0;i<count;i++){
+          const r = document.createElement("div");
+          r.className = "rose";
+
+          const size = 50 + Math.random()*88 + layer*10;
+          const x = (i/count)*w + (Math.random()*48 - 24);
+
+          // makin “turun”, jadi setengah batang feel (lebih banyak bunga di bawah)
+          const layerLift = layer * 36;
+          const yBase = (h * 0.40) - layerLift - (Math.random()*22); // lebih rendah dari sebelumnya
+          const y = yBase + (Math.random()*18);
+
+          r.style.setProperty("--w", size.toFixed(0)+"px");
+          r.style.left = (x - size/2) + "px";
+          r.style.bottom = (Math.max(0, y - size/2)).toFixed(0) + "px";
+
+          const rot = (Math.random()*26 - 13);
+          r.style.setProperty("--r", rot.toFixed(1) + "deg");
+          r.style.opacity = (0.86 + Math.random()*0.14).toFixed(2);
+
+          const blur = (layers-1-layer) * 0.20;
+          r.style.filter = `saturate(1.12) drop-shadow(0 12px 18px rgba(0,0,0,.14)) blur(${blur}px)`;
+
+          // ✅ variasi gerak tiap bunga
+          r.style.setProperty("--sw", (3.8 + Math.random()*2.8).toFixed(2) + "s");
+          r.style.setProperty("--sd", (-Math.random()*4).toFixed(2) + "s");
+
+          rosefield.appendChild(r);
+        }
+      }
+    }
+    buildRoses();
+    window.addEventListener("resize", buildRoses);
+
+    // ===== Floating chips: mostly 🫶 =====
+    const floatSarang = document.getElementById("floatSarang");
+    function spawnChips(burst=10){
+      const w = window.innerWidth;
+      for(let i=0;i<burst;i++){
+        const el = document.createElement("div");
+        el.className = "float-chip";
+
+        const startX = Math.random()*w;
+        const drift = (Math.random()*240 - 120);
+        const dur = 6 + Math.random()*5;
+        const scale = 0.78 + Math.random()*0.50;
+
+        el.style.left = startX + "px";
+        el.style.setProperty("--x", drift.toFixed(1) + "px");
+        el.style.setProperty("--dur", dur.toFixed(2) + "s");
+        el.style.setProperty("--s", scale.toFixed(2));
+
+        const pink = Math.random() > 0.5;
+        const color = pink ? "rgba(255,90,165,.98)" : "rgba(255,210,74,.98)";
+
+        const tinyPool = ["♡",""];
+        const tiny = tinyPool[Math.floor(Math.random()*tinyPool.length)];
+
+        el.innerHTML = `
+          <span class="pill" style="color:${color}">
+            🫶 ${tiny ? `<span class="mini">${tiny}</span>` : ``}
+          </span>
+        `;
+
+        floatSarang.appendChild(el);
+        el.addEventListener("animationend", () => el.remove());
+      }
+    }
+    spawnChips(12);
+    setInterval(() => spawnChips(9), 2500);
+
+    // ===== Butterflies orbit around the card (kawaii depth) =====
+    function butterflySVG(c1, c2, uid){
+      const gid = `g_${uid}`;
+      return `
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${c1}" />
+              <stop offset="1" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M32 34 C20 38, 10 30, 12 20 C14 10, 26 10, 32 20 Z" fill="url(#${gid})" opacity=".95"/>
+            <path d="M32 34 C44 38, 54 30, 52 20 C50 10, 38 10, 32 20 Z" fill="url(#${gid})" opacity=".95"/>
+            <path d="M32 34 C22 44, 12 44, 12 54 C12 62, 26 60, 32 50 Z" fill="url(#${gid})" opacity=".9"/>
+            <path d="M32 34 C42 44, 52 44, 52 54 C52 62, 38 60, 32 50 Z" fill="url(#${gid})" opacity=".9"/>
+            <rect x="30.2" y="19" width="3.6" height="33" rx="2" fill="rgba(74,22,48,.78)"/>
+            <path d="M30 18 C26 14, 24 10, 26 8" stroke="rgba(74,22,48,.72)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M34 18 C38 14, 40 10, 38 8" stroke="rgba(74,22,48,.72)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="23" cy="23" r="2.3" fill="rgba(255,255,255,.55)"/>
+            <circle cx="41" cy="23" r="2.3" fill="rgba(255,255,255,.55)"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    const orbitBack  = document.getElementById("orbitBack");
+    const orbitFront = document.getElementById("orbitFront");
+
+    function buildOrbitLayer(targetEl, count, r1, r2, sizeMin, sizeMax){
+      targetEl.innerHTML = "";
+      for(let i=0;i<count;i++){
+        const b = document.createElement("div");
+        b.className = "butterfly";
+        const ang = (360 / count) * i;
+        const radius = (i % 2 === 0) ? r1 : r2;
+
+        const c1 = (i % 2 === 0) ? "rgba(255,210,74,.98)" : "rgba(255,90,165,.98)";
+        const c2 = (i % 2 === 0) ? "rgba(255,90,165,.86)" : "rgba(255,210,74,.86)";
+
+        const bs = sizeMin + Math.random()*(sizeMax-sizeMin);
+        b.style.setProperty("--bs", bs.toFixed(0) + "px");
+        b.style.setProperty("--a", ang + "deg");
+        b.style.setProperty("--r", radius + "px");
+        b.style.setProperty("--tw", ((i%3)-1) * 10 + "deg");
+        b.style.setProperty("--flap", (0.9 + (i%5)*0.12) + "s");
+
+        const uid = Math.random().toString(16).slice(2);
+        b.innerHTML = `<div class="wing">${butterflySVG(c1,c2,uid)}</div>`;
+        targetEl.appendChild(b);
+      }
+    }
+
+    function buildCardOrbit(){
+      const isMobile = window.innerWidth < 640;
+
+      const wrap = document.getElementById("cardWrap");
+      const rect = wrap.getBoundingClientRect();
+      const baseR = Math.max(rect.width, rect.height)/2 + (isMobile ? 56 : 72);
+
+      orbitBack.style.setProperty("--ringDur", (isMobile ? 15 : 19) + "s");
+      orbitFront.style.setProperty("--ringDur", (isMobile ? 13 : 17) + "s");
+
+      buildOrbitLayer(
+        orbitBack,
+        isMobile ? 8 : 10,
+        baseR - 10,
+        baseR + (isMobile ? 36 : 48),
+        28, 36
+      );
+
+      buildOrbitLayer(
+        orbitFront,
+        isMobile ? 10 : 14,
+        baseR + (isMobile ? 28 : 40),
+        baseR + (isMobile ? 72 : 92),
+        34, 46
+      );
+    }
+
+    buildCardOrbit();
+    window.addEventListener("resize", buildCardOrbit);
+  </script>
+</body>
+</html>
